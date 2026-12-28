@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수출 단가 계산기와 실무 도구 | DeepSales</title>
+<meta name="description" content="EXW부터 DDP까지 수출 단가, CBM과 컨테이너, 해외 바이어 미팅 시간, 영문 메일을 한 거래 정보로 이어서 준비합니다. 가입 없이 쓰는 DeepSales 수출 실무 도구입니다.">
+<link rel="canonical" href="https://deepsales-gtm.github.io/export-toolkit/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="수출 단가부터 바이어 첫 메일까지">
+<meta property="og:description" content="EXW부터 DDP까지 수출 단가, CBM과 컨테이너, 해외 바이어 미팅 시간, 영문 메일을 한 거래 정보로 이어서 준비합니다. 가입 없이 쓰는 DeepSales 수출 실무 도구입니다.">
+<meta property="og:url" content="https://deepsales-gtm.github.io/export-toolkit/">
+<meta property="og:image" content="https://deepsales-gtm.github.io/export-toolkit/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Pretendard;src:url(fonts/Pretendard-Regular.subset.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Pretendard;src:url(fonts/Pretendard-Medium.subset.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Pretendard;src:url(fonts/Pretendard-SemiBold.subset.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Pretendard;src:url(fonts/Pretendard-Bold.subset.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--ink:#000;--ink2:#333;--ink3:#666;--line:#e0e0e0;--weak:#f0f0f0;--gray:#f5f5f5;--blue:#06f;--sky:#d3e5ff;--err:#c62828}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.015em}
+h3{font-size:18px;line-height:1.4;font-weight:600}
+ol,ul{list-style:none}
+a{color:inherit;text-underline-offset:3px;text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sub{color:var(--ink3)}.small{font-size:14px;line-height:1.5;color:var(--ink3)}
+.num{font-variant-numeric:tabular-nums}
+
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:68px}
+header img{height:21px;display:block}
+.logo{display:flex;align-items:center;min-height:44px}
+nav{display:flex;gap:4px;margin-right:auto}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;color:var(--ink2);white-space:nowrap}
+nav a[aria-current]{color:#000;font-weight:600;box-shadow:inset 0 -2px #000}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;border:0;font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;letter-spacing:-.01em;cursor:pointer;transition:background .15s,filter .15s;text-align:center}
+.btn:hover{text-decoration:none}.solid{background:#000;color:#fff}.solid:hover{background:#444}
+.line{background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000}.line:hover{background:var(--gray)}
+.brand{background:var(--blue);color:#fff}.brand:hover{filter:brightness(.92)}
+.m{min-height:44px;padding:0 16px;font-size:14px}
+.text{background:none;padding:0;text-decoration:underline;font-size:14px;min-height:44px;color:var(--ink2)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:72px}
+.hero p{margin:20px 0 28px;font-size:18px;color:var(--ink2);max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.ladder{background:#000;color:#fff;border-radius:16px;padding:28px}
+.ladder .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:18px}
+.ladder .top span{font-size:14px;color:#bbb}
+.rung{display:grid;grid-template-columns:44px minmax(0,1fr) 84px;gap:12px;align-items:center;min-height:46px;font-weight:500}
+.rung b{font-weight:600}.rung .v{text-align:right;font-size:18px;font-weight:600}
+.track{display:flex;height:22px;gap:2px}.track i{display:block;height:100%;background:#777}.track i:first-child{background:#fff}.track i.new{background:var(--sky)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:14px;color:#bbb}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--c)}
+
+.jobs{border-top:1px solid #000}
+.jobs a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.jobs a:hover{text-decoration:none;background:#fafafa}
+.jobs strong{font-size:20px;font-weight:600;line-height:1.35}
+.jobs em{font-style:normal;color:var(--ink2)}
+.chev{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.sec{padding-top:0;padding-bottom:80px}.sec>h2{margin-bottom:24px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:16px}
+.steps li::before{content:counter(s);display:block;font-weight:600;font-size:28px;line-height:1.2;margin-bottom:10px}
+.steps p{margin:6px 0 6px;color:var(--ink2)}
+.steps a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;font-size:15px;font-weight:600;text-decoration:underline}
+
+.cta{background:var(--sky)}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-top:44px;padding-bottom:44px}
+.cta p{margin-top:8px;color:var(--ink2);max-width:40em}
+footer{padding:32px 0 48px}
+
+.head{padding-top:44px;padding-bottom:28px}.head h1{font-size:clamp(30px,3.4vw,40px)}.head p{margin-top:10px;color:var(--ink2)}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;padding-bottom:64px}
+.out{position:sticky;top:92px}
+fieldset+fieldset{margin-top:28px}
+legend{padding:0;font-weight:600;font-size:18px;margin-bottom:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.f{display:block}.f>span{display:block;font-size:14px;font-weight:500;color:var(--ink3);margin-bottom:4px}
+.full{grid-column:1/-1}
+input:not([type=checkbox]),select,textarea{width:100%;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#000;font-family:inherit;font-weight:400;font-size:16px;line-height:1.4;letter-spacing:inherit}
+textarea{height:80px;padding:10px 14px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#000;outline:1px solid #000}
+::placeholder{color:#777}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:#000;margin:0;flex:none}
+.err{padding:20px;border:1px solid var(--err);border-radius:8px;color:var(--err)}
+.err::before{content:"입력 확인. ";font-weight:600}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:13px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+th{font-weight:500;font-size:14px;color:var(--ink3)}
+th:first-child,td:first-child{text-align:left}
+td:first-child b{display:block;font-weight:600;font-size:18px}td:first-child span{font-size:14px;color:var(--ink3)}
+td.big{font-size:20px;font-weight:600}
+tr.on td{background:var(--gray)}tr.on td:first-child{box-shadow:-12px 0 var(--gray)}tr.on td:last-child{box-shadow:12px 0 var(--gray)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 24px}
+.facts dt{font-size:14px;color:var(--ink3)}.facts dd{font-size:26px;font-weight:600;line-height:1.3;letter-spacing:-.02em}
+.box{border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:24px}
+.box h3{margin-bottom:10px}
+.inline{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.inline .f{flex:1 1 180px}
+.inline output{flex:2 1 220px;min-height:44px;display:flex;align-items:center;font-weight:500}
+.notes{margin-top:24px;padding-left:18px;list-style:disc;font-size:14px;line-height:1.6;color:var(--ink3)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:20px}
+.said{font-size:14px;color:var(--ink3)}
+
+.plan{width:100%;display:block;background:var(--gray);border:1.5px solid #000}
+.plan rect{fill:#fff;stroke:#000;stroke-width:1;vector-effect:non-scaling-stroke}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin:8px 0 24px;font-size:14px;color:var(--ink3)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-family:inherit;font-weight:500;font-size:14px;line-height:1;cursor:pointer}
+.chips button[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+.chips button:disabled{opacity:.4;cursor:not-allowed}
+.hours{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 12px;align-items:center}
+.hours>span{font-size:14px;line-height:1.35}.hours>span small{display:block;font-size:13px;color:var(--ink3)}
+.bar{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));height:34px;background:var(--gray)}
+.bar i{border-left:1px solid transparent}.bar i:nth-child(12n+1){border-color:#ccc}
+.bar i.a{background:#bbb}.bar.all{height:44px}.bar.all i.a{background:var(--blue)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--ink3)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:24px}
+.week button{min-height:64px;padding:6px 2px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#000;font-family:inherit;font-weight:400;font-size:13px;line-height:1.45;cursor:pointer}
+.week b{display:block;font-size:15px;font-weight:600}.week button[aria-pressed=true]{border:2px solid #000}
+.verdict{font-size:22px;font-weight:600;line-height:1.35;margin-bottom:20px}
+
+.letter{border:1px solid var(--line);border-radius:8px;padding:24px;background:#fff}
+.letter .s{padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--weak);font-weight:600}
+.letter .b{white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+mark{background:var(--sky);color:#000;padding:0 3px}
+[hidden]{display:none!important}
+@media(max-width:1080px){header .wrap{flex-wrap:wrap;height:auto;gap:0 16px;padding-top:8px}.logo{margin-right:auto}nav{order:3;width:100%;overflow-x:auto;margin:0 -12px}nav a{flex:none}}
+@media(max-width:900px){.hero,.tool{grid-template-columns:minmax(0,1fr);gap:36px}.out{position:static}.steps{grid-template-columns:1fr 1fr}.jobs a{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.jobs em{grid-row:2}.jobs .chev{grid-row:1/3;grid-column:2}}
+@media(max-width:600px){.wrap{padding-left:16px;padding-right:16px}.hero{padding-top:36px;padding-bottom:56px}.steps{grid-template-columns:minmax(0,1fr);gap:24px}.ladder{padding:20px 16px}.rung{grid-template-columns:40px minmax(0,1fr) 70px;gap:8px}.facts dd{font-size:20px}.facts{gap:10px}nav a{padding:0 10px;font-size:14px}.hours{grid-template-columns:74px minmax(0,1fr)}.week{gap:4px}.week b{font-size:13px;letter-spacing:-.04em;white-space:nowrap}td.big{font-size:18px}th.opt,td.opt{display:none}.letter{padding:18px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home" aria-label="수출 실무 도구 처음으로"><img src="logo.svg" alt="DeepSales" width="122" height="21"></a>
+  <nav aria-label="도구">
+    <a href="#price">수출 단가</a><a href="#cbm">박스·컨테이너</a><a href="#meeting">미팅 시간</a><a href="#mail">바이어 메일</a>
+  </nav>
+  <a class="btn brand m" href="https://www.deepsales.com/" target="_blank" rel="noopener">바이어 찾기</a>
+</div></header>
+
+<main>
+<!-- 처음 -->
+<div data-view="home">
+  <div class="wrap hero">
+    <div>
+      <h1>수출 단가부터 바이어 첫 메일까지</h1>
+      <p>제품 원가와 수량을 한 번 넣으면 단가, 포장, 메일에 이어서 쓰입니다. 가입 없이 바로 계산합니다.</p>
+      <div class="acts"><a class="btn solid" href="#price">내 단가 계산하기</a><a class="btn line" href="#order">첫 수출 순서 보기</a></div>
+    </div>
+    <figure class="ladder" aria-label="인코텀즈별 개당 가격">
+      <div class="top"><b id="ladName"></b><span id="ladSub"></span></div>
+      <div id="ladder" class="num"></div>
+      <div class="key"><span style="--c:#fff">원가와 마진</span><span style="--c:#777">앞 조건까지의 비용</span><span style="--c:#d3e5ff">이 조건에서 더해지는 비용</span></div>
+    </figure>
+  </div>
+
+  <section class="wrap sec"><h2>지금 하려는 일</h2><div class="jobs" id="jobs"></div></section>
+
+  <section class="wrap sec" id="orderSec"><h2>첫 수출은 이 순서로</h2>
+    <ol class="steps">
+      <li><h3>팔 수 있는 나라인지 확인</h3><p>HS코드를 정하고 수입국의 관세율과 인증 요건을 봅니다.</p><a href="https://unipass.customs.go.kr/clip/index.do" target="_blank" rel="noopener">관세청 법령정보포털</a><a href="https://www.macmap.org/" target="_blank" rel="noopener">ITC 관세 지도</a></li>
+      <li><h3>조건별 단가 정하기</h3><p>바이어가 FOB를 묻든 DDP를 묻든 바로 답할 수 있게 여섯 조건을 함께 준비합니다.</p><a href="#price">수출 단가 계산</a></li>
+      <li><h3>포장과 물량 맞추기</h3><p>박스 수와 부피가 나와야 운임 견적을 받을 수 있습니다.</p><a href="#cbm">박스·컨테이너 계산</a></li>
+      <li><h3>바이어 명단 만들기</h3><p>나라와 유통 형태를 좁히고 구매 담당자까지 찾습니다. 이 단계는 Selly에 맡길 수 있습니다.</p><a href="https://www.deepsales.com/" target="_blank" rel="noopener">DeepSales에서 바이어 찾기</a></li>
+      <li><h3>첫 메일 보내기</h3><p>왜 이 회사에 연락하는지 한 문장, 다음에 할 일 하나만 적습니다.</p><a href="#mail">바이어 메일 쓰기</a></li>
+      <li><h3>미팅 잡기</h3><p>답장이 오면 현지 근무 시간에 맞춰 후보 시간 세 개를 보냅니다.</p><a href="#meeting">미팅 시간 찾기</a></li>
+    </ol>
+  </section>
+</div>
+
+<!-- 단가 -->
+<div data-view="price" hidden>
+  <div class="wrap head"><h1>수출 단가 계산</h1><p>원가와 비용을 넣으면 EXW부터 DDP까지 개당 가격을 한 번에 냅니다.</p></div>
+  <div class="wrap tool">
+    <form onsubmit="return false">
+      <fieldset><legend>제품과 마진</legend><div class="fields">
+        <label class="f full"><span>제품명 (영문)</span><input id="product" value="Ceramic Mug Set" autocomplete="off"></label>
+        <label class="f"><span>제품 원가 (개당, 원)</span><input id="cost" type="number" inputmode="decimal" min="0" step="any" value="6800"></label>
+        <label class="f"><span>수량 (개)</span><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="3000"></label>
+        <label class="f"><span>목표 마진 (%)</span><input id="margin" type="number" inputmode="decimal" min="0" step="any" value="28"></label>
+        <label class="f"><span>마진 계산 방식</span><select id="marginBase"><option value="price">판매가 기준</option><option value="cost">원가에 가산</option></select></label>
+      </div></fieldset>
+      <fieldset><legend>통화</legend><div class="fields">
+        <label class="f"><span>판매 통화</span><select id="cur"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>SGD</option><option>AUD</option></select></label>
+        <label class="f"><span>환율 (1 <span id="curA">USD</span>당 원)</span><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="1400"></label>
+        <p class="small full" id="rateNote">환율 1,400원은 예시입니다. 거래 은행의 고시 환율로 바꿔 주세요.</p>
+      </div></fieldset>
+      <fieldset><legend>운송</legend><div class="fields">
+        <label class="f full"><span>수출 준비 비용 (총액, 원)</span><input id="prep" type="number" inputmode="decimal" min="0" step="any" value="650000"></label>
+        <label class="f"><span>국제 운임 (총액, <span class="cur">USD</span>)</span><input id="freight" type="number" inputmode="decimal" min="0" step="any" value="1150"></label>
+        <label class="f"><span>보험료율 (%)</span><input id="ins" type="number" inputmode="decimal" min="0" step="any" value="0.2"></label>
+        <label class="f full"><span>도착지 운송비 (총액, <span class="cur">USD</span>)</span><input id="dest" type="number" inputmode="decimal" min="0" step="any" value="620"></label>
+      </div></fieldset>
+      <fieldset><legend>수입국 세금</legend><div class="fields">
+        <label class="f"><span>관세율 (%)</span><input id="duty" type="number" inputmode="decimal" min="0" step="any" value="6"></label>
+        <label class="f"><span>관세 기준 가격</span><select id="dutyBase"><option value="cif">CIF</option><option value="fob">FOB</option></select></label>
+        <label class="f"><span>부가세율 (%)</span><input id="vat" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+        <label class="f"><span>수입 통관비 (총액, <span class="cur">USD</span>)</span><input id="clear" type="number" inputmode="decimal" min="0" step="any" value="180"></label>
+        <label class="ck full"><input id="vatOn" type="checkbox" checked>DDP에 수입 부가세 포함</label>
+      </div></fieldset>
+      <button class="btn text" type="button" id="reset">예시 값으로 되돌리기</button>
+    </form>
+    <div class="out">
+      <div id="priceOut" aria-live="polite"></div>
+      <div class="box"><h3>바이어가 FOB 단가를 불렀다면</h3><div class="inline">
+        <label class="f"><span>바이어 희망 FOB (<span class="cur">USD</span>)</span><input id="target" type="number" inputmode="decimal" min="0" step="any" value="6.5"></label><output id="targetOut"></output></div></div>
+      <div class="row"><button class="btn solid m" type="button" data-copy="price">가격표 복사</button><a class="btn line m" href="#mail" data-kind="quote">견적 메일 쓰기</a><span class="said" role="status"></span></div>
+      <ul class="notes">
+        <li>보험료는 CIF 가격의 110%를 보험금액으로 보고 계산합니다. DAP와 DDP에도 같은 보험료를 넣었습니다.</li>
+        <li>부가세는 CIF 가격에 관세를 더한 금액에 매깁니다. 나라마다 기준이 달라 실제 세액과 차이가 날 수 있습니다.</li>
+        <li>견적을 보내기 전에 운임은 포워더에게, 세율은 관세사에게 확인해 주세요.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 박스 -->
+<div data-view="cbm" hidden>
+  <div class="wrap head"><h1>박스·컨테이너 계산</h1><p>박스 크기와 입수로 총 부피, 운임 기준 톤, 필요한 컨테이너 수를 냅니다.</p></div>
+  <div class="wrap tool">
+    <form onsubmit="return false">
+      <fieldset><legend>수출용 박스</legend><div class="fields">
+        <label class="f"><span>가로 (cm)</span><input id="bl" type="number" inputmode="decimal" min="0" step="any" value="52"></label>
+        <label class="f"><span>세로 (cm)</span><input id="bw" type="number" inputmode="decimal" min="0" step="any" value="38"></label>
+        <label class="f"><span>높이 (cm)</span><input id="bh" type="number" inputmode="decimal" min="0" step="any" value="34"></label>
+        <label class="f"><span>박스 무게 (kg)</span><input id="bkg" type="number" inputmode="decimal" min="0" step="any" value="13.5"></label>
+        <label class="f"><span>박스당 입수 (개)</span><input id="per" type="number" inputmode="numeric" min="1" step="1" value="12"></label>
+        <label class="f"><span>수량 (단가 계산과 공유)</span><input id="qty2" type="number" inputmode="numeric" min="1" step="1" value="3000"></label>
+        <label class="ck full"><input id="upright" type="checkbox" checked>눕히거나 뒤집지 않기</label>
+      </div></fieldset>
+      <fieldset><legend>운임 어림하기</legend><div class="fields">
+        <label class="f"><span>R/T당 운임 (<span class="cur">USD</span>)</span><input id="rtRate" type="number" inputmode="decimal" min="0" step="any" value="65"></label>
+        <button class="btn line m" type="button" id="toFreight" style="align-self:end">단가 계산에 넣기</button>
+        <p class="small full" id="rtOut" role="status"></p>
+      </div></fieldset>
+    </form>
+    <div class="out"><div id="cbmOut" aria-live="polite"></div>
+      <ul class="notes">
+        <li>컨테이너 안쪽 치수와 적재 중량은 대표값입니다. 선사와 장비마다 다르므로 부킹 전에 포워더에게 확인해 주세요.</li>
+        <li>같은 크기 박스를 한 방향으로 쌓는 기준입니다. 팔레트, 완충재, 문 쪽 여유 공간은 빼지 않았습니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 미팅 -->
+<div data-view="meeting" hidden>
+  <div class="wrap head"><h1>미팅 시간 찾기</h1><p>서울과 바이어 도시의 근무 시간이 겹치는 때를 찾고, 그대로 보낼 영문 제안을 만듭니다.</p></div>
+  <div class="wrap tool">
+    <form onsubmit="return false">
+      <fieldset><legend>바이어 도시 (최대 3곳)</legend><div class="chips" id="cities"></div></fieldset>
+      <fieldset><legend>날짜와 내 시간</legend><div class="fields">
+        <label class="f full"><span>날짜 (한국 기준)</span><input id="date" type="date"></label>
+        <label class="f"><span>시작</span><select id="from"></select></label>
+        <label class="f"><span>끝</span><select id="to"></select></label>
+        <label class="ck full"><input id="wide" type="checkbox">바이어 시간을 8시~20시로 넓히기</label>
+      </div></fieldset>
+      <ul class="notes"><li>바이어 근무 시간은 현지 9시~18시로 봅니다. 서머타임과 주말은 반영합니다.</li><li>각국 공휴일은 반영하지 않습니다. 보내기 전에 따로 확인해 주세요.</li></ul>
+    </form>
+    <div>
+      <div id="meetOut" aria-live="polite"></div>
+      <div class="week" id="week"></div>
+      <div class="box"><h3>바이어에게 보낼 문장</h3><div class="b" id="meetText" lang="en" style="white-space:pre-wrap"></div>
+        <div class="row"><button class="btn solid m" type="button" data-copy="meet">문장 복사</button><span class="said" role="status"></span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 메일 -->
+<div data-view="mail" hidden>
+  <div class="wrap head"><h1>바이어 메일 쓰기</h1><p>상황을 고르고 빈칸을 채우면 영문 메일이 됩니다. 한 통에 요청은 하나만 넣었습니다.</p></div>
+  <div class="wrap tool">
+    <form onsubmit="return false">
+      <fieldset><legend>상황</legend><div class="chips" id="kinds"></div></fieldset>
+      <fieldset><legend>받는 사람</legend><div class="fields">
+        <label class="f"><span>바이어 이름</span><input id="buyer" placeholder="Ms. Laurent" autocomplete="off"></label>
+        <label class="f"><span>바이어 회사</span><input id="company" placeholder="Maison Verte" autocomplete="off"></label>
+        <label class="f full" data-for="first show"><span id="whyL">이 회사를 고른 이유 (영문 한 문장)</span><textarea id="why" placeholder="Your spring range includes handmade tableware from Portugal."></textarea></label>
+      </div></fieldset>
+      <fieldset><legend>우리 제품</legend><div class="fields">
+        <label class="f full"><span>제품명 (단가 계산과 공유)</span><input id="product2" autocomplete="off"></label>
+        <label class="f full" data-for="first show"><span>확인할 수 있는 특징 하나 (영문)</span><textarea id="fact" placeholder="Each set is dishwasher safe and ships in a recyclable gift box."></textarea></label>
+        <label class="f" data-for="quote"><span>인코텀즈</span><select id="term"><option>EXW</option><option selected>FOB</option><option>CFR</option><option>CIF</option><option>DAP</option><option>DDP</option></select></label>
+        <label class="f" data-for="quote"><span>항구 또는 도시</span><input id="place" value="Busan" autocomplete="off"></label>
+      </div></fieldset>
+      <fieldset><legend>서명</legend><div class="fields">
+        <label class="f"><span>내 이름</span><input id="me" placeholder="Jiwon Kim" autocomplete="off"></label>
+        <label class="f"><span>직함</span><input id="role" placeholder="Export Manager" autocomplete="off"></label>
+        <label class="f"><span>회사·브랜드</span><input id="brand" placeholder="Onda Living" autocomplete="off"></label>
+        <label class="f"><span>웹사이트</span><input id="site" placeholder="ondaliving.com" autocomplete="off"></label>
+      </div></fieldset>
+    </form>
+    <div class="out">
+      <div class="letter" lang="en" id="letter"></div>
+      <div class="row"><button class="btn solid m" type="button" data-copy="mail">제목과 본문 복사</button><button class="btn line m" type="button" data-copy="body">본문만 복사</button><span class="said" role="status"></span></div>
+      <p class="small" id="mailHint" style="margin-top:12px" role="status"></p>
+    </div>
+  </div>
+</div>
+</main>
+
+<section class="cta"><div class="wrap"><div><h2 id="ctaH"></h2><p id="ctaP"></p></div><a class="btn brand" href="https://www.deepsales.com/" target="_blank" rel="noopener">DeepSales 알아보기</a></div></section>
+<footer><div class="wrap small">딥세일즈(주). 계산 결과는 참고용이며 실제 견적, 세액, 운임과 다를 수 있습니다. 입력한 값은 이 브라우저에만 저장됩니다.</div></footer>
+
+<script src="calc.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), all = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const n = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const val = id => $(id).value.trim() === '' ? NaN : +$(id).value;
+const chev = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const TERMS = [['EXW', '공장 인도', ['exw']], ['FOB', '선적항 본선 인도', ['prep']], ['CFR', '운임 포함', ['freight']], ['CIF', '운임·보험 포함', ['ins']], ['DAP', '도착지 인도', ['dest']], ['DDP', '관세 납부 후 인도', ['duty', 'clear', 'vat']]];
+const CITIES = [['로스앤젤레스', 'Los Angeles', 'America/Los_Angeles'], ['뉴욕', 'New York', 'America/New_York'], ['멕시코시티', 'Mexico City', 'America/Mexico_City'], ['상파울루', 'São Paulo', 'America/Sao_Paulo'], ['런던', 'London', 'Europe/London'], ['파리', 'Paris', 'Europe/Paris'], ['베를린', 'Berlin', 'Europe/Berlin'], ['바르샤바', 'Warsaw', 'Europe/Warsaw'], ['두바이', 'Dubai', 'Asia/Dubai'], ['리야드', 'Riyadh', 'Asia/Riyadh', [5, 6]], ['뭄바이', 'Mumbai', 'Asia/Kolkata'], ['방콕', 'Bangkok', 'Asia/Bangkok'], ['호찌민', 'Ho Chi Minh City', 'Asia/Ho_Chi_Minh'], ['싱가포르', 'Singapore', 'Asia/Singapore'], ['도쿄', 'Tokyo', 'Asia/Tokyo'], ['시드니', 'Sydney', 'Australia/Sydney']].map(([ko, en, tz, off]) => ({ ko, en, tz, off }));
+const KINDS = { first: '첫 연락', show: '전시회 뒤 연락', quote: '견적 보내기', sample: '샘플 의견 묻기', again: '답이 없을 때' };
+const CTA = {
+  home: ['단가는 준비됐는데 보낼 바이어가 없다면', '조건에 맞는 해외 바이어를 찾고 영문 메일을 단계별로 보내는 일을 Selly가 맡습니다.'],
+  price: ['이 단가를 제안할 바이어 찾기', '나라, 업종, 담당자 직책으로 바이어를 좁히고 연락까지 이어갑니다.'],
+  cbm: ['이 물량을 받을 바이어 찾기', '제품을 취급하는 수입사와 유통사를 찾아 구매 담당자에게 연락합니다.'],
+  meeting: ['미팅을 잡을 바이어가 더 필요하다면', '바이어 발굴과 첫 연락은 Selly가 맡고, 미팅과 협상은 담당자가 이어갑니다.'],
+  mail: ['한 통씩 쓰기에 바이어가 많다면', '바이어 조건에 맞춘 영문 메일을 단계별로 보내고, 들어온 회신을 정리하는 일을 Selly가 맡습니다.'] };
+
+const st = { kind: 'first', cities: ['파리', '두바이'] };
+const kst = ms => new Date(ms + 9 * 36e5).toISOString().slice(0, 10);   // 한국 날짜
+const addDay = (ymd, k) => { const [y, m, d] = ymd.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + k)).toISOString().slice(0, 10); };
+$('from').innerHTML = Array.from({ length: 24 }, (_, i) => `<option value="${i}"${i === 9 ? ' selected' : ''}>${i}시</option>`).join('');
+$('to').innerHTML = Array.from({ length: 24 }, (_, i) => `<option value="${i + 1}"${i === 18 ? ' selected' : ''}>${i + 1}시</option>`).join('');
+$('product2').value = $('product').value;
+$('date').value = kst(Date.now());
+
+// 입력값은 이 브라우저에만 보관한다
+const fields = all('input,select,textarea').filter(e => e.id), KEY = 'ds-export-toolkit-v1';
+const read = e => e.type === 'checkbox' ? e.checked : e.value;
+const first = Object.fromEntries(fields.map(e => [e.id, read(e)]));
+const dump = () => ({ st, v: Object.fromEntries(fields.filter(e => e.id !== 'date').map(e => [e.id, read(e)])) });
+const load = d => { if (!d || !d.v) return; for (const e of fields) if (e.id in d.v) e.type === 'checkbox' ? e.checked = !!d.v[e.id] : e.value = d.v[e.id];
+  if (KINDS[d.st?.kind]) st.kind = d.st.kind; if (Array.isArray(d.st?.cities)) st.cities = d.st.cities.filter(c => CITIES.some(x => x.ko === c)).slice(0, 3); };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(dump())); } catch { } };
+
+const deal = () => ({ ...Object.fromEntries(['cost', 'qty', 'rate', 'margin', 'prep', 'freight', 'ins', 'dest', 'duty', 'vat', 'clear'].map(k => [k, val(k)])), marginBase: $('marginBase').value, dutyBase: $('dutyBase').value, vatOn: $('vatOn').checked });
+const boxIn = () => ({ l: val('bl'), w: val('bw'), h: val('bh'), kg: val('bkg'), per: val('per'), qty: val('qty'), upright: $('upright').checked });
+const picked = () => CITIES.filter(c => st.cities.includes(c.ko));
+const err = r => `<div class="err">${r.bad.map(esc).join(' ')}</div>`;
+const hm = i => `${String(i >> 1).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
+const copyText = {};
+
+function drawPrice() {
+  const r = Calc.price(deal()), cur = $('cur').value, name = $('product').value.trim() || '제품';
+  all('.cur').forEach(e => e.textContent = cur); $('curA').textContent = cur;
+  const ex = cur === 'USD' && $('rate').value === '1400';
+  $('rateNote').hidden = !ex && $('rate').value !== '';
+  $('rateNote').textContent = ex ? '환율 1,400원은 예시입니다. 거래 은행의 고시 환율로 바꿔 주세요.' : `1 ${cur}당 원화 환율을 넣어 주세요. 운임, 도착지 운송비, 통관비도 ${cur} 금액인지 확인해 주세요.`;
+  $('ladName').textContent = name; 
+  if (r.bad) { $('ladSub').textContent = ''; $('ladder').innerHTML = '<p>단가 계산의 입력값을 확인해 주세요.</p>'; $('priceOut').innerHTML = err(r); $('targetOut').textContent = '위 입력값을 먼저 확인해 주세요.'; copyText.price = ''; return r; }
+  $('ladSub').textContent = `${$('product').value === first.product ? '예시, ' : ''}${n(val('qty'))}개, 개당 ${cur}`;
+  const flow = [];
+  $('ladder').innerHTML = TERMS.map(([t, , ps]) => { const now = ps.reduce((a, p) => a + r.parts[p], 0), w = x => x / r.ddp * 100;
+    const mid = flow.reduce((a, b) => a + b, 0), bar = t === 'EXW' ? `<i style="width:${w(now)}%"></i>` : `<i style="width:${w(r.exw)}%"></i>${mid > 0 ? `<i style="width:${w(mid)}%"></i>` : ''}<i class="new" style="width:${w(now)}%"></i>`;
+    if (t !== 'EXW') flow.push(now); return `<div class="rung"><b>${t}</b><div class="track">${bar}</div><span class="v">${n(r[t.toLowerCase()], 2)}</span></div>`; }).join('');
+  $('priceOut').innerHTML = `<table><thead><tr><th>조건</th><th class="opt">더해진 비용</th><th>개당 (${cur})</th><th>총액 (${cur})</th></tr></thead><tbody>${TERMS.map(([t, ko, ps]) => { const v = r[t.toLowerCase()], add = ps.reduce((a, p) => a + r.parts[p], 0);
+    return `<tr${t === 'FOB' ? ' class="on"' : ''}><td><b>${t}</b><span>${ko}</span></td><td class="opt">${t === 'EXW' ? '' : '+' + n(add, 2)}</td><td class="big">${n(v, 2)}</td><td>${n(v * val('qty'))}</td></tr>`; }).join('')}</tbody></table>
+    <p style="margin-top:16px">개당 마진은 <b>${n(r.profit, 2)} ${cur}</b>, 전체 수량으로 <b>${n(r.profit * val('qty') * val('rate') / 1e4)}만원</b>입니다.</p>`;
+  const tg = val('target'), m = tg > 0 ? Calc.marginAtFob(deal(), tg) : null;
+  $('targetOut').textContent = !m ? '희망 단가를 넣으면 남는 마진을 계산합니다.' : m.profit < 0 ? `원가보다 개당 ${n(-m.profit, 2)} ${cur} 낮은 가격입니다.` : `판매가 기준 마진 ${n(m.pct, 1)}%, 개당 ${n(m.profit, 2)} ${cur}가 남습니다.`;
+  copyText.price = [`${name}, ${n(val('qty'))} pcs, ${cur} per unit`, ...TERMS.map(([t]) => `${t}\t${n(r[t.toLowerCase()], 2)}`)].join('\n');
+  return r;
+}
+function drawCbm() {
+  const r = Calc.cbm(boxIn()), cur = $('cur').value;
+  $('toFreight').disabled = true;
+  if (r.bad) { $('cbmOut').innerHTML = err(r); $('rtOut').textContent = ''; return r; }
+  // 한 대에 다 실리는 가장 작은 컨테이너, 없으면 하이큐브
+  const pick = r.fit.find(f => f.need === 1) || r.fit[2], p = pick.p, c = pick.c;
+  let plan = '';
+  if (p.max) { const inLast = Math.min(r.n, p.max), cells = Math.min(p.nx * p.ny, Math.ceil(inLast / p.nz)); let s = '';
+    for (let i = 0; i < cells; i++) s += `<rect x="${Math.floor(i / p.ny) * p.x}" y="${i % p.ny * p.y}" width="${p.x}" height="${p.y}"/>`;
+    plan = `<svg class="plan" viewBox="0 0 ${c.l} ${c.w}" role="img" aria-label="${c.name} 컨테이너를 위에서 본 적재 모습">${s}</svg><div class="cap"><span>${c.name}를 위에서 본 모습, 최대 ${p.nz}단</span><span>${pick.need === 1 ? `최대 적재량의 ${n(r.n / p.max * 100)}%` : '첫 번째 컨테이너 기준'}</span></div>`; }
+  $('cbmOut').innerHTML = `<dl class="facts"><div><dt>박스</dt><dd class="num">${n(r.n)}개</dd></div><div><dt>총 부피</dt><dd class="num">${n(r.vol, 2)} CBM</dd></div><div><dt>총중량</dt><dd class="num">${n(r.kg)} kg</dd></div></dl>${plan}
+    <table><thead><tr><th>컨테이너</th><th>최대 박스</th><th class="opt">먼저 차는 것</th><th>필요 대수</th></tr></thead><tbody>${r.fit.map(f => `<tr${f === pick ? ' class="on"' : ''}><td><b>${f.c.name}</b></td><td>${n(f.p.max)}</td><td class="opt">${f.p.max ? f.p.limit : ''}</td><td class="big">${f.need ? n(f.need) + '대' : '적재 불가'}</td></tr>`).join('')}</tbody></table>
+    <p style="margin-top:16px">${r.rt < 15 ? `부피가 ${n(r.vol, 1)} CBM이면 컨테이너를 통째로 빌리는 FCL보다 다른 화물과 함께 싣는 LCL 견적을 먼저 받아 보세요.` : r.n > r.fit[0].p.max ? '20ft 한 대를 넘는 물량입니다. 컨테이너를 통째로 빌리는 FCL로 견적을 받아 보세요.' : `물량이 ${n(r.rt, 1)} R/T이면 LCL과 FCL 견적을 함께 받아 비교해 보세요.`}</p>`;
+  const f = r.rt * val('rtRate');
+  if (f >= 0) { $('toFreight').disabled = false; $('rtOut').textContent = `운임 톤 ${n(r.rt, 2)} R/T에 단가를 곱하면 ${n(f)} ${cur}입니다. 부대비용은 빠져 있습니다.`; } else $('rtOut').textContent = 'R/T당 운임을 넣어 주세요.';
+  return r;
+}
+function drawMeet() {
+  const cs = picked(), ymd = $('date').value || kst(Date.now()), from = +$('from').value, to = +$('to').value, wide = $('wide').checked;
+  $('cities').innerHTML = CITIES.map(c => { const on = st.cities.includes(c.ko); return `<button type="button" data-city="${c.ko}" aria-pressed="${on}"${!on && cs.length > 2 ? ' disabled' : ''}>${c.ko}</button>`; }).join('');
+  const D = k => Calc.day(k, from, to, cs, wide), d = D(ymd), days = Array.from({ length: 7 }, (_, i) => addDay(ymd, i)), W = '일월화수목금토';
+  const wd = k => W[new Date(k + 'T00:00Z').getUTCDay()], md = k => `${+k.slice(5, 7)}/${+k.slice(8)}`;
+  const say = !cs.length ? '바이어 도시를 골라 주세요.' : from >= to ? '끝 시간을 시작 시간보다 늦게 골라 주세요.' : d.runs.length ? `${md(ymd)}(${wd(ymd)}) ${d.runs.map(r => `${hm(r.a)}~${hm(r.b)}`).join(', ')}에 모두 가능합니다.` : `${md(ymd)}(${wd(ymd)})에는 겹치는 시간이 없습니다.`;
+  $('meetOut').innerHTML = `<p class="verdict">${say}</p><div class="hours"><span>서울</span><div class="bar">${d.slots.map(s => `<i${s.me ? ' class="a"' : ''}></i>`).join('')}</div>${cs.map((c, j) => { const t = Calc.local(d.slots[18].ms, c.tz); return `<span>${c.ko}<small>서울 9시 = ${t.t}</small></span><div class="bar">${d.slots.map(s => `<i${s.on[j] ? ' class="a"' : ''}></i>`).join('')}</div>`; }).join('')}<span><b>모두 가능</b></span><div class="bar all">${d.slots.map(s => `<i${s.all ? ' class="a"' : ''}></i>`).join('')}</div><span></span><div class="axis"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div></div>`;
+  const wk = days.map(D);
+  $('week').innerHTML = days.map((k, i) => `<button type="button" data-day="${k}" aria-pressed="${k === ymd}">${wd(k)}<b>${md(k)}</b>${wk[i].hours ? wk[i].hours + '시간' : '없음'}</button>`).join('');
+  const now = Date.now(), opts = wk.map(x => { for (const r of x.runs) for (let i = r.a; i < r.b; i++) if (x.slots[i].ms > now) return x.slots[i].ms; }).filter(Boolean).slice(0, 3);
+  copyText.meet = opts.length ? `Would one of these times suit you for a 30-minute call?\n\n${opts.map(ms => { const s = Calc.local(ms, 'Asia/Seoul'); let last = ''; return '- ' + cs.map(c => { const t = Calc.local(ms, c.tz), day = t.day === last ? '' : t.day + ', '; last = t.day; return `${day}${t.t} ${c.en}`; }).join(' / ') + ` (${s.t} Seoul)`; }).join('\n')}` : '';
+  $('meetText').textContent = copyText.meet || (!cs.length ? '바이어 도시를 고르면 후보 시간 세 개를 문장으로 만듭니다.' : '앞으로 7일 안에 겹치는 시간이 없습니다. 내 시간을 늘리거나 바이어 시간을 넓혀 보세요.');
+  $('meetText').lang = copyText.meet ? 'en' : 'ko';
+  return { say, d };
+}
+function letter(r) {
+  const g = (id, hint) => $(id).value.trim() || `[[${hint}]]`, P = g('product', 'product'), co = g('company', 'company'), cur = $('cur').value, t = $('term').value;
+  const dot = s => /[.!?\]]$/.test(s) ? s : s + '.';
+  const unit = r.bad ? '[[unit price]]' : `${cur} ${n(r[t.toLowerCase()], 2)}`, qty = val('qty') >= 1 ? n(val('qty')) : '[[quantity]]';
+  const T = {
+    first: [`${P} for ${co}`, `${dot(g('why', 'one sentence on why you chose this company'))} I think our ${P} would sit well next to it.\n\n${dot(g('fact', 'one product fact you can prove'))}\n\nIf you would like to see the catalogue and price list, please reply to this email and I will send them over.`],
+    show: [`${P}: following up from the show`, `Thank you for stopping by our booth. ${dot(g('why', 'one thing you talked about at the booth'))}\n\nAs a reminder, we showed you our ${P}. ${dot(g('fact', 'one product fact you can prove'))}\n\nWhich items should I prepare a quotation for?`],
+    quote: [`Quotation: ${P}, ${t} ${g('place', 'place')}`, `Thank you for your interest in our ${P}. Here is our offer.\n\nItem: ${P}\nQuantity: ${qty} pcs\nUnit price: ${unit}, ${t} ${g('place', 'place')} (Incoterms 2020)\nPayment: [[payment terms]]\nLead time: [[days after deposit]]\nValid until: [[date]]\n\nIf these terms work for you, please let me know and I will issue the proforma invoice.`],
+    sample: [`Your thoughts on the ${P} samples`, `I hope the ${P} samples reached ${co} in good condition.\n\nWhen you have had a chance to test them, could you tell me what would need to change before you could place a first order?`],
+    again: [`Following up: ${P} for ${co}`, `I wrote to you recently about our ${P} and wanted to check whether it is relevant to ${co}.\n\nIf someone else looks after this category, could you point me to the right person?`] };
+  const [s, b] = T[st.kind], sign = [g('me', 'your name'), [g('role', 'your title'), g('brand', 'your company')].join(', '), $('site').value.trim()].filter(Boolean).join('\n');
+  return { s, b: `Dear ${g('buyer', 'buyer name')},\n\n${b}\n\nBest regards,\n${sign}` };
+}
+function drawMail(r) {
+  $('kinds').innerHTML = Object.entries(KINDS).map(([k, v]) => `<button type="button" data-kind="${k}" aria-pressed="${k === st.kind}">${v}</button>`).join('');
+  all('[data-for]').forEach(e => e.hidden = !e.dataset.for.split(' ').includes(st.kind));
+  $('whyL').textContent = st.kind === 'show' ? '부스에서 나눈 이야기 (영문 한 문장)' : '이 회사를 고른 이유 (영문 한 문장)';
+  const m = letter(r), show = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<mark>[$1]</mark>'), flat = s => s.replace(/\[\[(.+?)\]\]/g, '[$1]');
+  $('letter').innerHTML = `<div class="s">${show(m.s)}</div><div class="b">${show(m.b)}</div>`;
+  copyText.body = flat(m.b); copyText.mail = `${flat(m.s)}\n\n${flat(m.b)}`;
+  const gaps = new Set((m.s + m.b).match(/\[\[.+?\]\]/g)).size;
+  $('mailHint').textContent = gaps ? `파란 칸 ${gaps}곳을 채운 뒤 보내세요.` : '빈칸을 모두 채웠습니다. 보내기 전에 회사 이름과 숫자를 한 번 더 확인하세요.';
+}
+function drawHome(r, b, m) {
+  const cur = $('cur').value;
+  $('jobs').innerHTML = [['price', '얼마에 팔지 정하기', r.bad ? '입력값을 확인해 주세요.' : `FOB ${n(r.fob, 2)} ${cur}, DDP ${n(r.ddp, 2)} ${cur}`],
+    ['cbm', '박스와 컨테이너 맞추기', b.bad ? '입력값을 확인해 주세요.' : `박스 ${n(b.n)}개, ${n(b.vol, 1)} CBM, 총중량 ${n(b.kg)} kg`],
+    ['mail', '바이어에게 영문 메일 쓰기', '첫 연락, 전시회 뒤 연락, 견적, 샘플, 재연락'],
+    ['meeting', '바이어와 미팅 시간 잡기', picked().length ? `서울, ${picked().map(c => c.ko).join(', ')}: ${m.say}` : m.say]
+  ].map(([h, t, s]) => `<a href="#${h}"><strong>${t}</strong><em class="num">${s}</em>${chev}</a>`).join('');
+}
+function draw() { const r = drawPrice(), b = drawCbm(), m = drawMeet(); drawMail(r); drawHome(r, b, m); }
+
+function route(jump) {
+  const h = location.hash.slice(1), v = CTA[h] ? h : 'home';
+  all('[data-view]').forEach(e => e.hidden = e.dataset.view !== v);
+  all('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  [$('ctaH').textContent, $('ctaP').textContent] = CTA[v];
+  if (h === 'order') $('orderSec').scrollIntoView(); else if (jump) scrollTo(0, 0);
+}
+addEventListener('hashchange', () => route(true));
+document.addEventListener('input', e => {
+  const t = e.target; if (!t.id) return;
+  for (const [a, b] of [['qty', 'qty2'], ['product', 'product2']]) { if (t.id === a) $(b).value = t.value; if (t.id === b) $(a).value = t.value; }
+  if (t.id === 'cur') $('rate').value = '';   // 이전 통화 환율로 계산되는 것을 막는다
+  draw(); save();
+});
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button,a'); if (!t) return;
+  if (t.dataset.city) { const c = t.dataset.city; st.cities = st.cities.includes(c) ? st.cities.filter(x => x !== c) : [...st.cities, c]; draw(); save(); document.querySelector(`[data-city="${c}"]`)?.focus(); }
+  if (t.dataset.day) { const k = t.dataset.day; $('date').value = k; draw(); document.querySelector(`[data-day="${k}"]`)?.focus(); }
+  if (t.dataset.kind) { st.kind = t.dataset.kind; draw(); save(); if (t.tagName === 'BUTTON') document.querySelector(`button[data-kind="${st.kind}"]`).focus(); }
+  if (t.id === 'reset') { for (const f of all('[data-view=price] input,[data-view=price] select')) f.type === 'checkbox' ? f.checked = first[f.id] : f.value = first[f.id]; $('qty2').value = $('qty').value; $('product2').value = $('product').value; draw(); save(); }
+  if (t.id === 'toFreight') { const b = Calc.cbm(boxIn()); $('freight').value = Math.round(b.rt * val('rtRate') * 100) / 100; draw(); save(); $('rtOut').textContent = `단가 계산의 국제 운임을 ${n(+$('freight').value)} ${$('cur').value}로 바꿨습니다.`; }
+  if (t.dataset.copy) { const say = t.parentNode.querySelector('.said'), s = copyText[t.dataset.copy];
+    if (!s) say.textContent = '복사할 내용이 없습니다. 입력값을 확인해 주세요.';
+    else try { await navigator.clipboard.writeText(s); say.textContent = '복사했습니다.'; } catch { say.textContent = '복사가 막혀 있습니다. 내용을 직접 선택해 주세요.'; }
+    setTimeout(() => say.textContent = '', 4000); }
+});
+let old = null; try { old = JSON.parse(localStorage.getItem(KEY)); } catch { }
+load(old); draw(); route(false);
+}
+</script>
+</body>
+</html>
