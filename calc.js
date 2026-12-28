@@ -3,12 +3,12 @@
   // 인코텀즈별 개당 가격. 금액은 판매 통화, cost·prep만 원화.
   function price(d) {
     const bad = [];
-    if (!(d.cost > 0)) bad.push('제품 원가는 0보다 커야 합니다.');
-    if (!(d.qty >= 1)) bad.push('수량은 1개 이상이어야 합니다.');
-    if (!(d.rate > 0)) bad.push('환율은 0보다 커야 합니다.');
-    if (!(d.margin >= 0)) bad.push('마진율은 0% 이상이어야 합니다.');
-    if (d.marginBase === 'price' && d.margin >= 100) bad.push('판매가 기준 마진율은 100%보다 작아야 합니다.');
-    for (const k of ['prep', 'freight', 'ins', 'dest', 'duty', 'vat', 'clear']) if (!(d[k] >= 0)) { bad.push('비용과 세율은 0 이상이어야 합니다.'); break; }
+    if (!(d.cost > 0)) bad.push('제품 원가는 0보다 커야 해요.');
+    if (!(d.qty >= 1)) bad.push('수량은 1개 이상이어야 해요.');
+    if (!(d.rate > 0)) bad.push('환율은 0보다 커야 해요.');
+    if (!(d.margin >= 0)) bad.push('마진율은 0% 이상이어야 해요.');
+    if (d.marginBase === 'price' && d.margin >= 100) bad.push('판매가 기준 마진율은 100%보다 작아야 해요.');
+    for (const k of ['prep', 'freight', 'ins', 'dest', 'duty', 'vat', 'clear']) if (!(d[k] >= 0)) { bad.push('비용과 세율은 0 이상이어야 해요.'); break; }
     if (d.ins >= 50) bad.push('보험료율을 확인해 주세요.');
     if (bad.length) return { bad };
     const q = d.qty, m = d.margin / 100, cost = d.cost / d.rate;
@@ -50,10 +50,10 @@
     return best;
   }
   function cbm(b) {
-    if (!(b.l > 0 && b.w > 0 && b.h > 0)) return { bad: ['박스 가로, 세로, 높이는 0보다 커야 합니다.'] };
-    if (!(b.per >= 1)) return { bad: ['박스당 입수는 1개 이상이어야 합니다.'] };
-    if (!(b.qty >= 1)) return { bad: ['수량은 1개 이상이어야 합니다.'] };
-    if (!(b.kg >= 0)) return { bad: ['박스 무게는 0 이상이어야 합니다.'] };
+    if (!(b.l > 0 && b.w > 0 && b.h > 0)) return { bad: ['박스 가로, 세로, 높이는 0보다 커야 해요.'] };
+    if (!(b.per >= 1)) return { bad: ['박스당 입수는 1개 이상이어야 해요.'] };
+    if (!(b.qty >= 1)) return { bad: ['수량은 1개 이상이어야 해요.'] };
+    if (!(b.kg >= 0)) return { bad: ['박스 무게는 0 이상이어야 해요.'] };
     const n = Math.ceil(b.qty / b.per), one = b.l * b.w * b.h / 1e6, vol = one * n, kg = b.kg * n;
     return { n, one, vol, kg, rt: Math.max(vol, kg / 1000),
       fit: BOXES.map(c => { const p = pack(b, c); return { c, p, need: p.max ? Math.ceil(n / p.max) : null }; }) };

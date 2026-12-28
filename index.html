@@ -158,34 +158,34 @@ mark{background:var(--sky);color:#000;padding:0 3px}
 <div data-view="home">
   <div class="wrap hero">
     <div>
-      <h1>수출 단가부터 바이어 첫 메일까지</h1>
-      <p>제품 원가와 수량을 한 번 넣으면 단가, 포장, 메일에 이어서 쓰입니다. 가입 없이 바로 계산합니다.</p>
+      <h1>첫 수출 견적, 여기서 내 보세요</h1>
+      <p>원가, 수량, 운임을 입력하면 EXW부터 DDP까지 바로 계산돼요. 박스 적재량과 견적 메일까지 회원가입 없이 이어서 작성해 보세요.</p>
       <div class="acts"><a class="btn solid" href="#price">내 단가 계산하기</a><a class="btn line" href="#order">첫 수출 순서 보기</a></div>
     </div>
     <figure class="ladder" aria-label="인코텀즈별 개당 가격">
       <div class="top"><b id="ladName"></b><span id="ladSub"></span></div>
       <div id="ladder" class="num"></div>
-      <div class="key"><span style="--c:#fff">원가와 마진</span><span style="--c:#777">앞 조건까지의 비용</span><span style="--c:#d3e5ff">이 조건에서 더해지는 비용</span></div>
+      <div class="key"><span style="--c:#fff">원가·마진</span><span style="--c:#777">이전 조건 비용</span><span style="--c:#d3e5ff">이번 조건 추가 비용</span></div>
     </figure>
   </div>
 
-  <section class="wrap sec"><h2>지금 하려는 일</h2><div class="jobs" id="jobs"></div></section>
+  <section class="wrap sec"><h2>필요한 것만 골라 쓰세요</h2><div class="jobs" id="jobs"></div></section>
 
-  <section class="wrap sec" id="orderSec"><h2>첫 수출은 이 순서로</h2>
+  <section class="wrap sec" id="orderSec"><h2>첫 수출이라면 이 순서로</h2>
     <ol class="steps">
-      <li><h3>팔 수 있는 나라인지 확인</h3><p>HS코드를 정하고 수입국의 관세율과 인증 요건을 봅니다.</p><a href="https://unipass.customs.go.kr/clip/index.do" target="_blank" rel="noopener">관세청 법령정보포털</a><a href="https://www.macmap.org/" target="_blank" rel="noopener">ITC 관세 지도</a></li>
-      <li><h3>조건별 단가 정하기</h3><p>바이어가 FOB를 묻든 DDP를 묻든 바로 답할 수 있게 여섯 조건을 함께 준비합니다.</p><a href="#price">수출 단가 계산</a></li>
-      <li><h3>포장과 물량 맞추기</h3><p>박스 수와 부피가 나와야 운임 견적을 받을 수 있습니다.</p><a href="#cbm">박스·컨테이너 계산</a></li>
-      <li><h3>바이어 명단 만들기</h3><p>나라와 유통 형태를 좁히고 구매 담당자까지 찾습니다. 이 단계는 Selly에 맡길 수 있습니다.</p><a href="https://www.deepsales.com/" target="_blank" rel="noopener">DeepSales에서 바이어 찾기</a></li>
-      <li><h3>첫 메일 보내기</h3><p>왜 이 회사에 연락하는지 한 문장, 다음에 할 일 하나만 적습니다.</p><a href="#mail">바이어 메일 쓰기</a></li>
-      <li><h3>미팅 잡기</h3><p>답장이 오면 현지 근무 시간에 맞춰 후보 시간 세 개를 보냅니다.</p><a href="#meeting">미팅 시간 찾기</a></li>
+      <li><h3>수출할 수 있는 나라인지 확인</h3><p>HS코드부터 확인하세요. 그다음 수입국 관세율과 필수 인증 요건을 살펴보면 돼요.</p><a href="https://unipass.customs.go.kr/clip/index.do" target="_blank" rel="noopener">관세청 법령정보포털</a><a href="https://www.macmap.org/" target="_blank" rel="noopener">ITC 관세 지도</a></li>
+      <li><h3>조건별 단가 정하기</h3><p>바이어마다 FOB, DDP 등 원하는 조건이 달라요. 6가지 조건을 미리 계산해 두세요.</p><a href="#price">수출 단가 계산</a></li>
+      <li><h3>포장과 물량 맞추기</h3><p>박스 수와 부피를 알아야 운임 견적을 받을 수 있어요.</p><a href="#cbm">박스·컨테이너 계산</a></li>
+      <li><h3>바이어 리스트 만들기</h3><p>진출 국가와 유통 채널부터 정하고 구매 담당자를 찾으세요. Selly에게 맡겨도 돼요.</p><a href="https://www.deepsales.com/" target="_blank" rel="noopener">DeepSales에서 바이어 찾기</a></li>
+      <li><h3>첫 메일 보내기</h3><p>연락한 이유를 한 문장으로 적고, 요청 사항도 딱 하나만 담으세요.</p><a href="#mail">바이어 메일 쓰기</a></li>
+      <li><h3>미팅 잡기</h3><p>답장이 오면 바이어 근무 시간에 맞춰 가능한 시간 3가지를 제안하세요.</p><a href="#meeting">미팅 시간 찾기</a></li>
     </ol>
   </section>
 </div>
 
 <!-- 단가 -->
 <div data-view="price" hidden>
-  <div class="wrap head"><h1>수출 단가 계산</h1><p>원가와 비용을 넣으면 EXW부터 DDP까지 개당 가격을 한 번에 냅니다.</p></div>
+  <div class="wrap head"><h1>수출 단가 계산</h1><p>원가와 운송비, 세율을 입력하면 EXW부터 DDP까지 개당 단가가 한 번에 계산돼요.</p></div>
   <div class="wrap tool">
     <form onsubmit="return false">
       <fieldset><legend>제품과 마진</legend><div class="fields">
@@ -198,7 +198,7 @@ mark{background:var(--sky);color:#000;padding:0 3px}
       <fieldset><legend>통화</legend><div class="fields">
         <label class="f"><span>판매 통화</span><select id="cur"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>SGD</option><option>AUD</option></select></label>
         <label class="f"><span>환율 (1 <span id="curA">USD</span>당 원)</span><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="1400"></label>
-        <p class="small full" id="rateNote">환율 1,400원은 예시입니다. 거래 은행의 고시 환율로 바꿔 주세요.</p>
+        <p class="small full" id="rateNote">환율 1,400원은 예시예요. 거래 은행 고시 환율로 바꿔 주세요.</p>
       </div></fieldset>
       <fieldset><legend>운송</legend><div class="fields">
         <label class="f full"><span>수출 준비 비용 (총액, 원)</span><input id="prep" type="number" inputmode="decimal" min="0" step="any" value="650000"></label>
@@ -217,12 +217,12 @@ mark{background:var(--sky);color:#000;padding:0 3px}
     </form>
     <div class="out">
       <div id="priceOut" aria-live="polite"></div>
-      <div class="box"><h3>바이어가 FOB 단가를 불렀다면</h3><div class="inline">
+      <div class="box"><h3>바이어가 희망 FOB 단가를 제시했다면</h3><div class="inline">
         <label class="f"><span>바이어 희망 FOB (<span class="cur">USD</span>)</span><input id="target" type="number" inputmode="decimal" min="0" step="any" value="6.5"></label><output id="targetOut"></output></div></div>
       <div class="row"><button class="btn solid m" type="button" data-copy="price">가격표 복사</button><a class="btn line m" href="#mail" data-kind="quote">견적 메일 쓰기</a><span class="said" role="status"></span></div>
       <ul class="notes">
-        <li>보험료는 CIF 가격의 110%를 보험금액으로 보고 계산합니다. DAP와 DDP에도 같은 보험료를 넣었습니다.</li>
-        <li>부가세는 CIF 가격에 관세를 더한 금액에 매깁니다. 나라마다 기준이 달라 실제 세액과 차이가 날 수 있습니다.</li>
+        <li>보험금액은 CIF 가격의 110% 기준이에요. DAP와 DDP에도 동일한 보험료가 적용돼요.</li>
+        <li>부가세는 CIF 가격에 관세를 더한 금액으로 계산해요. 나라마다 기준이 달라서 실제 세액과 다를 수 있어요.</li>
         <li>견적을 보내기 전에 운임은 포워더에게, 세율은 관세사에게 확인해 주세요.</li>
       </ul>
     </div>
@@ -231,7 +231,7 @@ mark{background:var(--sky);color:#000;padding:0 3px}
 
 <!-- 박스 -->
 <div data-view="cbm" hidden>
-  <div class="wrap head"><h1>박스·컨테이너 계산</h1><p>박스 크기와 입수로 총 부피, 운임 기준 톤, 필요한 컨테이너 수를 냅니다.</p></div>
+  <div class="wrap head"><h1>박스·컨테이너 계산</h1><p>박스 크기와 입수를 입력하면 총 부피(CBM), 운임 톤(R/T), 필요한 컨테이너 수를 계산해요.</p></div>
   <div class="wrap tool">
     <form onsubmit="return false">
       <fieldset><legend>수출용 박스</legend><div class="fields">
@@ -241,18 +241,18 @@ mark{background:var(--sky);color:#000;padding:0 3px}
         <label class="f"><span>박스 무게 (kg)</span><input id="bkg" type="number" inputmode="decimal" min="0" step="any" value="13.5"></label>
         <label class="f"><span>박스당 입수 (개)</span><input id="per" type="number" inputmode="numeric" min="1" step="1" value="12"></label>
         <label class="f"><span>수량 (단가 계산과 공유)</span><input id="qty2" type="number" inputmode="numeric" min="1" step="1" value="3000"></label>
-        <label class="ck full"><input id="upright" type="checkbox" checked>눕히거나 뒤집지 않기</label>
+        <label class="ck full"><input id="upright" type="checkbox" checked>눕히거나 뒤집지 않음 (정방향 적재)</label>
       </div></fieldset>
-      <fieldset><legend>운임 어림하기</legend><div class="fields">
+      <fieldset><legend>예상 운임 계산</legend><div class="fields">
         <label class="f"><span>R/T당 운임 (<span class="cur">USD</span>)</span><input id="rtRate" type="number" inputmode="decimal" min="0" step="any" value="65"></label>
-        <button class="btn line m" type="button" id="toFreight" style="align-self:end">단가 계산에 넣기</button>
+        <button class="btn line m" type="button" id="toFreight" style="align-self:end">단가 계산에 적용</button>
         <p class="small full" id="rtOut" role="status"></p>
       </div></fieldset>
     </form>
     <div class="out"><div id="cbmOut" aria-live="polite"></div>
       <ul class="notes">
-        <li>컨테이너 안쪽 치수와 적재 중량은 대표값입니다. 선사와 장비마다 다르므로 부킹 전에 포워더에게 확인해 주세요.</li>
-        <li>같은 크기 박스를 한 방향으로 쌓는 기준입니다. 팔레트, 완충재, 문 쪽 여유 공간은 빼지 않았습니다.</li>
+        <li>컨테이너 내부 치수와 최대 적재 중량은 일반적인 규격 기준이에요. 선사와 장비마다 다르니 부킹 전에 포워더에게 확인해 주세요.</li>
+        <li>동일한 크기의 박스를 한 방향으로만 적재하는 기준이에요. 팔레트, 완충재, 도어 쪽 여유 공간은 계산에서 제외했어요.</li>
       </ul>
     </div>
   </div>
@@ -260,7 +260,7 @@ mark{background:var(--sky);color:#000;padding:0 3px}
 
 <!-- 미팅 -->
 <div data-view="meeting" hidden>
-  <div class="wrap head"><h1>미팅 시간 찾기</h1><p>서울과 바이어 도시의 근무 시간이 겹치는 때를 찾고, 그대로 보낼 영문 제안을 만듭니다.</p></div>
+  <div class="wrap head"><h1>미팅 시간 찾기</h1><p>서울과 바이어 도시의 근무 시간이 겹치는 시간대를 찾고, 바로 보낼 영문 제안 문구까지 만들어 드려요.</p></div>
   <div class="wrap tool">
     <form onsubmit="return false">
       <fieldset><legend>바이어 도시 (최대 3곳)</legend><div class="chips" id="cities"></div></fieldset>
@@ -268,33 +268,33 @@ mark{background:var(--sky);color:#000;padding:0 3px}
         <label class="f full"><span>날짜 (한국 기준)</span><input id="date" type="date"></label>
         <label class="f"><span>시작</span><select id="from"></select></label>
         <label class="f"><span>끝</span><select id="to"></select></label>
-        <label class="ck full"><input id="wide" type="checkbox">바이어 시간을 8시~20시로 넓히기</label>
+        <label class="ck full"><input id="wide" type="checkbox">바이어 가능 시간 넓히기 (08:00~20:00)</label>
       </div></fieldset>
-      <ul class="notes"><li>바이어 근무 시간은 현지 9시~18시로 봅니다. 서머타임과 주말은 반영합니다.</li><li>각국 공휴일은 반영하지 않습니다. 보내기 전에 따로 확인해 주세요.</li></ul>
+      <ul class="notes"><li>바이어 근무 시간은 현지 09:00~18:00 기준이며, 서머타임과 주말이 반영돼 있어요.</li><li>각국 공휴일은 반영되지 않으니, 발송 전에 확인해 주세요.</li></ul>
     </form>
     <div>
       <div id="meetOut" aria-live="polite"></div>
       <div class="week" id="week"></div>
-      <div class="box"><h3>바이어에게 보낼 문장</h3><div class="b" id="meetText" lang="en" style="white-space:pre-wrap"></div>
-        <div class="row"><button class="btn solid m" type="button" data-copy="meet">문장 복사</button><span class="said" role="status"></span></div></div>
+      <div class="box"><h3>바로 복사해 보내는 영문 문구</h3><div class="b" id="meetText" lang="en" style="white-space:pre-wrap"></div>
+        <div class="row"><button class="btn solid m" type="button" data-copy="meet">문구 복사</button><span class="said" role="status"></span></div></div>
     </div>
   </div>
 </div>
 
 <!-- 메일 -->
 <div data-view="mail" hidden>
-  <div class="wrap head"><h1>바이어 메일 쓰기</h1><p>상황을 고르고 빈칸을 채우면 영문 메일이 됩니다. 한 통에 요청은 하나만 넣었습니다.</p></div>
+  <div class="wrap head"><h1>바이어 메일 쓰기</h1><p>상황을 고르고 빈칸만 채우면 영문 메일이 완성돼요. 바이어가 답장하기 쉽게 요청은 하나만 담았어요.</p></div>
   <div class="wrap tool">
     <form onsubmit="return false">
       <fieldset><legend>상황</legend><div class="chips" id="kinds"></div></fieldset>
       <fieldset><legend>받는 사람</legend><div class="fields">
         <label class="f"><span>바이어 이름</span><input id="buyer" placeholder="Ms. Laurent" autocomplete="off"></label>
         <label class="f"><span>바이어 회사</span><input id="company" placeholder="Maison Verte" autocomplete="off"></label>
-        <label class="f full" data-for="first show"><span id="whyL">이 회사를 고른 이유 (영문 한 문장)</span><textarea id="why" placeholder="Your spring range includes handmade tableware from Portugal."></textarea></label>
+        <label class="f full" data-for="first show"><span id="whyL">연락한 이유 (영문 한 문장)</span><textarea id="why" placeholder="Your spring range includes handmade tableware from Portugal."></textarea></label>
       </div></fieldset>
       <fieldset><legend>우리 제품</legend><div class="fields">
         <label class="f full"><span>제품명 (단가 계산과 공유)</span><input id="product2" autocomplete="off"></label>
-        <label class="f full" data-for="first show"><span>확인할 수 있는 특징 하나 (영문)</span><textarea id="fact" placeholder="Each set is dishwasher safe and ships in a recyclable gift box."></textarea></label>
+        <label class="f full" data-for="first show"><span>검증 가능한 제품 강점 (영문)</span><textarea id="fact" placeholder="Each set is dishwasher safe and ships in a recyclable gift box."></textarea></label>
         <label class="f" data-for="quote"><span>인코텀즈</span><select id="term"><option>EXW</option><option selected>FOB</option><option>CFR</option><option>CIF</option><option>DAP</option><option>DDP</option></select></label>
         <label class="f" data-for="quote"><span>항구 또는 도시</span><input id="place" value="Busan" autocomplete="off"></label>
       </div></fieldset>
@@ -315,7 +315,7 @@ mark{background:var(--sky);color:#000;padding:0 3px}
 </main>
 
 <section class="cta"><div class="wrap"><div><h2 id="ctaH"></h2><p id="ctaP"></p></div><a class="btn brand" href="https://www.deepsales.com/" target="_blank" rel="noopener">DeepSales 알아보기</a></div></section>
-<footer><div class="wrap small">딥세일즈(주). 계산 결과는 참고용이며 실제 견적, 세액, 운임과 다를 수 있습니다. 입력한 값은 이 브라우저에만 저장됩니다.</div></footer>
+<footer><div class="wrap small">딥세일즈(주). 계산 결과는 참고용이라 실제 견적, 세액, 운임과 다를 수 있어요. 입력한 값은 이 브라우저에만 저장돼요.</div></footer>
 
 <script src="calc.js"></script>
 <script>
@@ -327,13 +327,13 @@ const val = id => $(id).value.trim() === '' ? NaN : +$(id).value;
 const chev = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 const TERMS = [['EXW', '공장 인도', ['exw']], ['FOB', '선적항 본선 인도', ['prep']], ['CFR', '운임 포함', ['freight']], ['CIF', '운임·보험 포함', ['ins']], ['DAP', '도착지 인도', ['dest']], ['DDP', '관세 납부 후 인도', ['duty', 'clear', 'vat']]];
 const CITIES = [['로스앤젤레스', 'Los Angeles', 'America/Los_Angeles'], ['뉴욕', 'New York', 'America/New_York'], ['멕시코시티', 'Mexico City', 'America/Mexico_City'], ['상파울루', 'São Paulo', 'America/Sao_Paulo'], ['런던', 'London', 'Europe/London'], ['파리', 'Paris', 'Europe/Paris'], ['베를린', 'Berlin', 'Europe/Berlin'], ['바르샤바', 'Warsaw', 'Europe/Warsaw'], ['두바이', 'Dubai', 'Asia/Dubai'], ['리야드', 'Riyadh', 'Asia/Riyadh', [5, 6]], ['뭄바이', 'Mumbai', 'Asia/Kolkata'], ['방콕', 'Bangkok', 'Asia/Bangkok'], ['호찌민', 'Ho Chi Minh City', 'Asia/Ho_Chi_Minh'], ['싱가포르', 'Singapore', 'Asia/Singapore'], ['도쿄', 'Tokyo', 'Asia/Tokyo'], ['시드니', 'Sydney', 'Australia/Sydney']].map(([ko, en, tz, off]) => ({ ko, en, tz, off }));
-const KINDS = { first: '첫 연락', show: '전시회 뒤 연락', quote: '견적 보내기', sample: '샘플 의견 묻기', again: '답이 없을 때' };
+const KINDS = { first: '첫 연락', show: '전시회 후 팔로업', quote: '견적 보내기', sample: '샘플 의견 묻기', again: '답이 없을 때' };
 const CTA = {
-  home: ['단가는 준비됐는데 보낼 바이어가 없다면', '조건에 맞는 해외 바이어를 찾고 영문 메일을 단계별로 보내는 일을 Selly가 맡습니다.'],
-  price: ['이 단가를 제안할 바이어 찾기', '나라, 업종, 담당자 직책으로 바이어를 좁히고 연락까지 이어갑니다.'],
-  cbm: ['이 물량을 받을 바이어 찾기', '제품을 취급하는 수입사와 유통사를 찾아 구매 담당자에게 연락합니다.'],
-  meeting: ['미팅을 잡을 바이어가 더 필요하다면', '바이어 발굴과 첫 연락은 Selly가 맡고, 미팅과 협상은 담당자가 이어갑니다.'],
-  mail: ['한 통씩 쓰기에 바이어가 많다면', '바이어 조건에 맞춘 영문 메일을 단계별로 보내고, 들어온 회신을 정리하는 일을 Selly가 맡습니다.'] };
+  home: ['견적은 나왔는데 보낼 곳이 없다면', 'Selly가 조건에 맞는 해외 바이어를 찾아, 영문 첫 메일부터 팔로업까지 보내드려요.'],
+  price: ['이 단가를 제안할 바이어 찾기', '나라, 업종, 담당자 직책에 맞는 바이어를 찾아 연락까지 해 드려요.'],
+  cbm: ['이 물량을 받을 바이어 찾기', '제품을 취급하는 수입사와 유통사를 찾아 구매 담당자에게 연락해 드려요.'],
+  meeting: ['미팅할 바이어가 더 필요하다면', 'Selly가 바이어를 찾아 첫 연락까지 해 드려요. 미팅과 협상은 담당자가 진행하면 돼요.'],
+  mail: ['메일 보낼 바이어가 많다면', 'Selly가 바이어 조건에 맞춘 영문 메일을 팔로업까지 보내고 답장도 정리해 드려요.'] };
 
 const st = { kind: 'first', cities: ['파리', '두바이'] };
 const kst = ms => new Date(ms + 9 * 36e5).toISOString().slice(0, 10);   // 한국 날짜
@@ -364,7 +364,7 @@ function drawPrice() {
   all('.cur').forEach(e => e.textContent = cur); $('curA').textContent = cur;
   const ex = cur === 'USD' && $('rate').value === '1400';
   $('rateNote').hidden = !ex && $('rate').value !== '';
-  $('rateNote').textContent = ex ? '환율 1,400원은 예시입니다. 거래 은행의 고시 환율로 바꿔 주세요.' : `1 ${cur}당 원화 환율을 넣어 주세요. 운임, 도착지 운송비, 통관비도 ${cur} 금액인지 확인해 주세요.`;
+  $('rateNote').textContent = ex ? '환율 1,400원은 예시예요. 거래 은행 고시 환율로 바꿔 주세요.' : `1 ${cur}당 원화 환율을 입력해 주세요. 운임, 도착지 운송비, 통관비도 ${cur} 금액인지 확인해 주세요.`;
   $('ladName').textContent = name; 
   if (r.bad) { $('ladSub').textContent = ''; $('ladder').innerHTML = '<p>단가 계산의 입력값을 확인해 주세요.</p>'; $('priceOut').innerHTML = err(r); $('targetOut').textContent = '위 입력값을 먼저 확인해 주세요.'; copyText.price = ''; return r; }
   $('ladSub').textContent = `${$('product').value === first.product ? '예시, ' : ''}${n(val('qty'))}개, 개당 ${cur}`;
@@ -372,11 +372,11 @@ function drawPrice() {
   $('ladder').innerHTML = TERMS.map(([t, , ps]) => { const now = ps.reduce((a, p) => a + r.parts[p], 0), w = x => x / r.ddp * 100;
     const mid = flow.reduce((a, b) => a + b, 0), bar = t === 'EXW' ? `<i style="width:${w(now)}%"></i>` : `<i style="width:${w(r.exw)}%"></i>${mid > 0 ? `<i style="width:${w(mid)}%"></i>` : ''}<i class="new" style="width:${w(now)}%"></i>`;
     if (t !== 'EXW') flow.push(now); return `<div class="rung"><b>${t}</b><div class="track">${bar}</div><span class="v">${n(r[t.toLowerCase()], 2)}</span></div>`; }).join('');
-  $('priceOut').innerHTML = `<table><thead><tr><th>조건</th><th class="opt">더해진 비용</th><th>개당 (${cur})</th><th>총액 (${cur})</th></tr></thead><tbody>${TERMS.map(([t, ko, ps]) => { const v = r[t.toLowerCase()], add = ps.reduce((a, p) => a + r.parts[p], 0);
+  $('priceOut').innerHTML = `<table><thead><tr><th>조건</th><th class="opt">추가 비용</th><th>개당 (${cur})</th><th>총액 (${cur})</th></tr></thead><tbody>${TERMS.map(([t, ko, ps]) => { const v = r[t.toLowerCase()], add = ps.reduce((a, p) => a + r.parts[p], 0);
     return `<tr${t === 'FOB' ? ' class="on"' : ''}><td><b>${t}</b><span>${ko}</span></td><td class="opt">${t === 'EXW' ? '' : '+' + n(add, 2)}</td><td class="big">${n(v, 2)}</td><td>${n(v * val('qty'))}</td></tr>`; }).join('')}</tbody></table>
-    <p style="margin-top:16px">개당 마진은 <b>${n(r.profit, 2)} ${cur}</b>, 전체 수량으로 <b>${n(r.profit * val('qty') * val('rate') / 1e4)}만원</b>입니다.</p>`;
+    <p style="margin-top:16px">개당 마진은 <b>${n(r.profit, 2)} ${cur}</b>, 총 <b>${n(r.profit * val('qty') * val('rate') / 1e4)}만 원</b>이에요.</p>`;
   const tg = val('target'), m = tg > 0 ? Calc.marginAtFob(deal(), tg) : null;
-  $('targetOut').textContent = !m ? '희망 단가를 넣으면 남는 마진을 계산합니다.' : m.profit < 0 ? `원가보다 개당 ${n(-m.profit, 2)} ${cur} 낮은 가격입니다.` : `판매가 기준 마진 ${n(m.pct, 1)}%, 개당 ${n(m.profit, 2)} ${cur}가 남습니다.`;
+  $('targetOut').textContent = !m ? '희망 단가를 입력하면 남는 마진을 계산해요.' : m.profit < 0 ? `원가보다 개당 ${n(-m.profit, 2)} ${cur} 낮은 가격이에요.` : `판매가 기준 마진 ${n(m.pct, 1)}%, 개당 ${n(m.profit, 2)} ${cur}가 남아요.`;
   copyText.price = [`${name}, ${n(val('qty'))} pcs, ${cur} per unit`, ...TERMS.map(([t]) => `${t}\t${n(r[t.toLowerCase()], 2)}`)].join('\n');
   return r;
 }
@@ -389,12 +389,12 @@ function drawCbm() {
   let plan = '';
   if (p.max) { const inLast = Math.min(r.n, p.max), cells = Math.min(p.nx * p.ny, Math.ceil(inLast / p.nz)); let s = '';
     for (let i = 0; i < cells; i++) s += `<rect x="${Math.floor(i / p.ny) * p.x}" y="${i % p.ny * p.y}" width="${p.x}" height="${p.y}"/>`;
-    plan = `<svg class="plan" viewBox="0 0 ${c.l} ${c.w}" role="img" aria-label="${c.name} 컨테이너를 위에서 본 적재 모습">${s}</svg><div class="cap"><span>${c.name}를 위에서 본 모습, 최대 ${p.nz}단</span><span>${pick.need === 1 ? `최대 적재량의 ${n(r.n / p.max * 100)}%` : '첫 번째 컨테이너 기준'}</span></div>`; }
+    plan = `<svg class="plan" viewBox="0 0 ${c.l} ${c.w}" role="img" aria-label="${c.name} 컨테이너를 위에서 본 적재 모습">${s}</svg><div class="cap"><span>${c.name} 적재 평면도, 최대 ${p.nz}단</span><span>${pick.need === 1 ? `적재율 ${n(r.n / p.max * 100)}%` : '첫 번째 컨테이너 기준'}</span></div>`; }
   $('cbmOut').innerHTML = `<dl class="facts"><div><dt>박스</dt><dd class="num">${n(r.n)}개</dd></div><div><dt>총 부피</dt><dd class="num">${n(r.vol, 2)} CBM</dd></div><div><dt>총중량</dt><dd class="num">${n(r.kg)} kg</dd></div></dl>${plan}
-    <table><thead><tr><th>컨테이너</th><th>최대 박스</th><th class="opt">먼저 차는 것</th><th>필요 대수</th></tr></thead><tbody>${r.fit.map(f => `<tr${f === pick ? ' class="on"' : ''}><td><b>${f.c.name}</b></td><td>${n(f.p.max)}</td><td class="opt">${f.p.max ? f.p.limit : ''}</td><td class="big">${f.need ? n(f.need) + '대' : '적재 불가'}</td></tr>`).join('')}</tbody></table>
-    <p style="margin-top:16px">${r.rt < 15 ? `부피가 ${n(r.vol, 1)} CBM이면 컨테이너를 통째로 빌리는 FCL보다 다른 화물과 함께 싣는 LCL 견적을 먼저 받아 보세요.` : r.n > r.fit[0].p.max ? '20ft 한 대를 넘는 물량입니다. 컨테이너를 통째로 빌리는 FCL로 견적을 받아 보세요.' : `물량이 ${n(r.rt, 1)} R/T이면 LCL과 FCL 견적을 함께 받아 비교해 보세요.`}</p>`;
+    <table><thead><tr><th>컨테이너</th><th>최대 박스</th><th class="opt">제한 기준</th><th>필요 대수</th></tr></thead><tbody>${r.fit.map(f => `<tr${f === pick ? ' class="on"' : ''}><td><b>${f.c.name}</b></td><td>${n(f.p.max)}</td><td class="opt">${f.p.max ? f.p.limit : ''}</td><td class="big">${f.need ? n(f.need) + '대' : '적재 불가'}</td></tr>`).join('')}</tbody></table>
+    <p style="margin-top:16px">${r.rt < 15 ? `부피가 ${n(r.vol, 1)} CBM이면 컨테이너를 통째로 빌리는 FCL보다 다른 화물과 함께 싣는 LCL 견적을 먼저 받아 보세요.` : r.n > r.fit[0].p.max ? '20ft 한 대를 넘는 물량이에요. 컨테이너를 통째로 빌리는 FCL로 견적을 받아 보세요.' : `물량이 ${n(r.rt, 1)} R/T이면 LCL과 FCL 견적을 함께 받아 비교해 보세요.`}</p>`;
   const f = r.rt * val('rtRate');
-  if (f >= 0) { $('toFreight').disabled = false; $('rtOut').textContent = `운임 톤 ${n(r.rt, 2)} R/T에 단가를 곱하면 ${n(f)} ${cur}입니다. 부대비용은 빠져 있습니다.`; } else $('rtOut').textContent = 'R/T당 운임을 넣어 주세요.';
+  if (f >= 0) { $('toFreight').disabled = false; $('rtOut').textContent = `예상 운임은 ${n(f)} ${cur}예요. (${n(r.rt, 2)} R/T 기준, 부대비용 제외)`; } else $('rtOut').textContent = 'R/T당 운임을 입력해 주세요.';
   return r;
 }
 function drawMeet() {
@@ -402,13 +402,13 @@ function drawMeet() {
   $('cities').innerHTML = CITIES.map(c => { const on = st.cities.includes(c.ko); return `<button type="button" data-city="${c.ko}" aria-pressed="${on}"${!on && cs.length > 2 ? ' disabled' : ''}>${c.ko}</button>`; }).join('');
   const D = k => Calc.day(k, from, to, cs, wide), d = D(ymd), days = Array.from({ length: 7 }, (_, i) => addDay(ymd, i)), W = '일월화수목금토';
   const wd = k => W[new Date(k + 'T00:00Z').getUTCDay()], md = k => `${+k.slice(5, 7)}/${+k.slice(8)}`;
-  const say = !cs.length ? '바이어 도시를 골라 주세요.' : from >= to ? '끝 시간을 시작 시간보다 늦게 골라 주세요.' : d.runs.length ? `${md(ymd)}(${wd(ymd)}) ${d.runs.map(r => `${hm(r.a)}~${hm(r.b)}`).join(', ')}에 모두 가능합니다.` : `${md(ymd)}(${wd(ymd)})에는 겹치는 시간이 없습니다.`;
+  const say = !cs.length ? '바이어 도시를 골라 주세요.' : from >= to ? '끝 시간을 시작 시간보다 늦게 골라 주세요.' : d.runs.length ? `${md(ymd)}(${wd(ymd)}) ${d.runs.map(r => `${hm(r.a)}~${hm(r.b)}`).join(', ')}에 모두 가능해요.` : `${md(ymd)}(${wd(ymd)})에는 겹치는 시간이 없어요.`;
   $('meetOut').innerHTML = `<p class="verdict">${say}</p><div class="hours"><span>서울</span><div class="bar">${d.slots.map(s => `<i${s.me ? ' class="a"' : ''}></i>`).join('')}</div>${cs.map((c, j) => { const t = Calc.local(d.slots[18].ms, c.tz); return `<span>${c.ko}<small>서울 9시 = ${t.t}</small></span><div class="bar">${d.slots.map(s => `<i${s.on[j] ? ' class="a"' : ''}></i>`).join('')}</div>`; }).join('')}<span><b>모두 가능</b></span><div class="bar all">${d.slots.map(s => `<i${s.all ? ' class="a"' : ''}></i>`).join('')}</div><span></span><div class="axis"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div></div>`;
   const wk = days.map(D);
   $('week').innerHTML = days.map((k, i) => `<button type="button" data-day="${k}" aria-pressed="${k === ymd}">${wd(k)}<b>${md(k)}</b>${wk[i].hours ? wk[i].hours + '시간' : '없음'}</button>`).join('');
   const now = Date.now(), opts = wk.map(x => { for (const r of x.runs) for (let i = r.a; i < r.b; i++) if (x.slots[i].ms > now) return x.slots[i].ms; }).filter(Boolean).slice(0, 3);
   copyText.meet = opts.length ? `Would one of these times suit you for a 30-minute call?\n\n${opts.map(ms => { const s = Calc.local(ms, 'Asia/Seoul'); let last = ''; return '- ' + cs.map(c => { const t = Calc.local(ms, c.tz), day = t.day === last ? '' : t.day + ', '; last = t.day; return `${day}${t.t} ${c.en}`; }).join(' / ') + ` (${s.t} Seoul)`; }).join('\n')}` : '';
-  $('meetText').textContent = copyText.meet || (!cs.length ? '바이어 도시를 고르면 후보 시간 세 개를 문장으로 만듭니다.' : '앞으로 7일 안에 겹치는 시간이 없습니다. 내 시간을 늘리거나 바이어 시간을 넓혀 보세요.');
+  $('meetText').textContent = copyText.meet || (!cs.length ? '바이어 도시를 선택하면 가능한 시간을 최대 3가지까지 영문으로 만들어 드려요.' : '앞으로 7일 안에 겹치는 시간이 없어요. 내 시간을 늘리거나 바이어 시간을 넓혀 보세요.');
   $('meetText').lang = copyText.meet ? 'en' : 'ko';
   return { say, d };
 }
@@ -417,7 +417,7 @@ function letter(r) {
   const dot = s => /[.!?\]]$/.test(s) ? s : s + '.';
   const unit = r.bad ? '[[unit price]]' : `${cur} ${n(r[t.toLowerCase()], 2)}`, qty = val('qty') >= 1 ? n(val('qty')) : '[[quantity]]';
   const T = {
-    first: [`${P} for ${co}`, `${dot(g('why', 'one sentence on why you chose this company'))} I think our ${P} would sit well next to it.\n\n${dot(g('fact', 'one product fact you can prove'))}\n\nIf you would like to see the catalogue and price list, please reply to this email and I will send them over.`],
+    first: [`${P} for ${co}`, `${dot(g('why', 'one sentence on why you chose this company'))} I believe our ${P} would be a great fit for your lineup.\n\n${dot(g('fact', 'one product fact you can prove'))}\n\nIf you would like to see the catalogue and price list, please reply to this email and I will send them over.`],
     show: [`${P}: following up from the show`, `Thank you for stopping by our booth. ${dot(g('why', 'one thing you talked about at the booth'))}\n\nAs a reminder, we showed you our ${P}. ${dot(g('fact', 'one product fact you can prove'))}\n\nWhich items should I prepare a quotation for?`],
     quote: [`Quotation: ${P}, ${t} ${g('place', 'place')}`, `Thank you for your interest in our ${P}. Here is our offer.\n\nItem: ${P}\nQuantity: ${qty} pcs\nUnit price: ${unit}, ${t} ${g('place', 'place')} (Incoterms 2020)\nPayment: [[payment terms]]\nLead time: [[days after deposit]]\nValid until: [[date]]\n\nIf these terms work for you, please let me know and I will issue the proforma invoice.`],
     sample: [`Your thoughts on the ${P} samples`, `I hope the ${P} samples reached ${co} in good condition.\n\nWhen you have had a chance to test them, could you tell me what would need to change before you could place a first order?`],
@@ -428,18 +428,18 @@ function letter(r) {
 function drawMail(r) {
   $('kinds').innerHTML = Object.entries(KINDS).map(([k, v]) => `<button type="button" data-kind="${k}" aria-pressed="${k === st.kind}">${v}</button>`).join('');
   all('[data-for]').forEach(e => e.hidden = !e.dataset.for.split(' ').includes(st.kind));
-  $('whyL').textContent = st.kind === 'show' ? '부스에서 나눈 이야기 (영문 한 문장)' : '이 회사를 고른 이유 (영문 한 문장)';
+  $('whyL').textContent = st.kind === 'show' ? '부스에서 나눈 이야기 (영문 한 문장)' : '연락한 이유 (영문 한 문장)';
   const m = letter(r), show = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<mark>[$1]</mark>'), flat = s => s.replace(/\[\[(.+?)\]\]/g, '[$1]');
   $('letter').innerHTML = `<div class="s">${show(m.s)}</div><div class="b">${show(m.b)}</div>`;
   copyText.body = flat(m.b); copyText.mail = `${flat(m.s)}\n\n${flat(m.b)}`;
   const gaps = new Set((m.s + m.b).match(/\[\[.+?\]\]/g)).size;
-  $('mailHint').textContent = gaps ? `파란 칸 ${gaps}곳을 채운 뒤 보내세요.` : '빈칸을 모두 채웠습니다. 보내기 전에 회사 이름과 숫자를 한 번 더 확인하세요.';
+  $('mailHint').textContent = gaps ? `파란 칸 ${gaps}곳을 채운 뒤 보내세요.` : '빈칸을 모두 채웠어요. 보내기 전에 회사 이름과 숫자를 한 번 더 확인하세요.';
 }
 function drawHome(r, b, m) {
   const cur = $('cur').value;
   $('jobs').innerHTML = [['price', '얼마에 팔지 정하기', r.bad ? '입력값을 확인해 주세요.' : `FOB ${n(r.fob, 2)} ${cur}, DDP ${n(r.ddp, 2)} ${cur}`],
-    ['cbm', '박스와 컨테이너 맞추기', b.bad ? '입력값을 확인해 주세요.' : `박스 ${n(b.n)}개, ${n(b.vol, 1)} CBM, 총중량 ${n(b.kg)} kg`],
-    ['mail', '바이어에게 영문 메일 쓰기', '첫 연락, 전시회 뒤 연락, 견적, 샘플, 재연락'],
+    ['cbm', '박스와 컨테이너 수 계산하기', b.bad ? '입력값을 확인해 주세요.' : `박스 ${n(b.n)}개, ${n(b.vol, 1)} CBM, 총중량 ${n(b.kg)} kg`],
+    ['mail', '바이어에게 영문 메일 쓰기', '첫 연락, 전시회 후 팔로업, 견적, 샘플, 후속 연락'],
     ['meeting', '바이어와 미팅 시간 잡기', picked().length ? `서울, ${picked().map(c => c.ko).join(', ')}: ${m.say}` : m.say]
   ].map(([h, t, s]) => `<a href="#${h}"><strong>${t}</strong><em class="num">${s}</em>${chev}</a>`).join('');
 }
@@ -465,10 +465,10 @@ document.addEventListener('click', async e => {
   if (t.dataset.day) { const k = t.dataset.day; $('date').value = k; draw(); document.querySelector(`[data-day="${k}"]`)?.focus(); }
   if (t.dataset.kind) { st.kind = t.dataset.kind; draw(); save(); if (t.tagName === 'BUTTON') document.querySelector(`button[data-kind="${st.kind}"]`).focus(); }
   if (t.id === 'reset') { for (const f of all('[data-view=price] input,[data-view=price] select')) f.type === 'checkbox' ? f.checked = first[f.id] : f.value = first[f.id]; $('qty2').value = $('qty').value; $('product2').value = $('product').value; draw(); save(); }
-  if (t.id === 'toFreight') { const b = Calc.cbm(boxIn()); $('freight').value = Math.round(b.rt * val('rtRate') * 100) / 100; draw(); save(); $('rtOut').textContent = `단가 계산의 국제 운임을 ${n(+$('freight').value)} ${$('cur').value}로 바꿨습니다.`; }
+  if (t.id === 'toFreight') { const b = Calc.cbm(boxIn()); $('freight').value = Math.round(b.rt * val('rtRate') * 100) / 100; draw(); save(); $('rtOut').textContent = `단가 계산의 국제 운임을 ${n(+$('freight').value)} ${$('cur').value}로 바꿨어요.`; }
   if (t.dataset.copy) { const say = t.parentNode.querySelector('.said'), s = copyText[t.dataset.copy];
-    if (!s) say.textContent = '복사할 내용이 없습니다. 입력값을 확인해 주세요.';
-    else try { await navigator.clipboard.writeText(s); say.textContent = '복사했습니다.'; } catch { say.textContent = '복사가 막혀 있습니다. 내용을 직접 선택해 주세요.'; }
+    if (!s) say.textContent = '복사할 내용이 없어요. 입력값을 확인해 주세요.';
+    else try { await navigator.clipboard.writeText(s); say.textContent = '복사했어요.'; } catch { say.textContent = '복사가 막혀 있어요. 내용을 직접 선택해 주세요.'; }
     setTimeout(() => say.textContent = '', 4000); }
 });
 let old = null; try { old = JSON.parse(localStorage.getItem(KEY)); } catch { }
